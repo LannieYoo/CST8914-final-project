@@ -24,7 +24,12 @@ body {
   color: #1b1f24;
   background: #ffffff;
   overflow-wrap: anywhere; /* long words such as email addresses wrap at high zoom */
+  /* Footer at the bottom: when a view is short, main grows to fill the screen. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
+main { flex: 1 0 auto; }
 
 .wrap {
   max-width: 60rem;
