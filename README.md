@@ -1,8 +1,8 @@
-# Harbour Lane Shop
+# Ottawa College Shop
 
 Final group project for CST8914 Accessible by Design (Group 3).
 
-Harbour Lane Shop is a small single page application (SPA) for a made-up online shop. It is built with plain HTML, CSS and JavaScript. It does not use any library or framework, and it has no backend.
+Ottawa College Shop is a small single page application (SPA) for a made-up online shop. It is built with plain HTML, CSS and JavaScript. It does not use any library or framework, and it has no backend.
 
 ## How to run the site
 

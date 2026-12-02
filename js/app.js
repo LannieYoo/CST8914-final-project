@@ -1,11 +1,11 @@
-// Harbour Lane Shop - plain JavaScript, no libraries.
+// Ottawa College Shop - plain JavaScript, no libraries.
 // Parts: 1) views and navigation  2) show/hide  3) product filter
 //        4) modal dialog           5) sign-up form
 
 (function () {
   'use strict';
 
-  var SITE = 'Harbour Lane Shop';
+  var SITE = 'Ottawa College Shop';
 
   /* ---------- 1) Views and navigation ---------- */
 
