@@ -1,0 +1,53 @@
+# Harbour Lane Shop
+
+Final group project for CST8914 Accessible by Design (Group 3).
+
+Harbour Lane Shop is a small single page application (SPA) for a made-up online shop. It is built with plain HTML, CSS and JavaScript. It does not use any library or framework, and it has no backend.
+
+## How to run the site
+
+- Online: open the GitHub Pages address of this repository.
+- On your computer: download or clone the repository and open `index.html` in a browser. No install step is needed.
+
+## Views
+
+| View | Address | What it has |
+|---|---|---|
+| Home | `#/home` | Short introduction, shop picture, show/hide questions |
+| Products | `#/products` | Product list, category filter, sale switch, product details dialog |
+| Sign up | `#/signup` | Sign-up form with error messages and a success message |
+
+## Required features
+
+- **Three views**: Home, Products and Sign up. Only the main content changes. The page does not reload.
+- **SPA navigation**: the current view has `aria-current="page"` in the menu. When the view changes, the page title changes and focus moves to the heading of the new view. Browser Back and Forward work.
+- **Component 1, show/hide**: the questions on the Home view. Each question is a button with `aria-expanded` and `aria-controls`.
+- **Component 2, modal dialog**: "View details" on the Products view opens a native `<dialog>`. Focus stays inside the dialog. Esc or the Close button closes it, and focus goes back to the button that opened it.
+- **Switch**: "Show sale items only" on the Products view is a checkbox with `role="switch"`.
+- **Form**: the Sign up view has a text field, an email field, a select and a checkbox. It has visible labels, required fields, a hint, an error summary with links, an error message under each field, and a success message.
+- **Dynamic update**: when the filter changes, the text "6 products shown." changes. It has `role="status"`, so a screen reader announces it and focus does not move.
+- **Structure**: skip link, `header`, `nav`, `main`, `footer`, one `h1` in each view, headings in order, alternative text for every image.
+- **Reflow**: the layout becomes one column on a narrow screen. No content is lost at 200% text size, 400% zoom or 320 CSS pixels.
+
+## Keyboard
+
+| Key | What it does |
+|---|---|
+| Tab / Shift + Tab | Move to the next or previous link, button or field |
+| Enter | Follow a link, press a button, submit the form |
+| Space | Press a button, turn the switch or the checkbox on and off |
+| Up / Down arrow | Change the value of a select |
+| Esc | Close the product details dialog |
+
+## Files
+
+```
+index.html      all three views and the dialog
+css/styles.css  styles
+js/app.js       navigation, show/hide, filter, dialog, form
+img/            pictures (SVG)
+```
+
+## Testing tools
+
+axe DevTools, WAVE, Accessibility Insights for Web, NVDA, keyboard only, a colour contrast checker, and browser zoom.

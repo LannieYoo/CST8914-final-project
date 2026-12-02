@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Harbour Lane Shop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="site-name">Harbour Lane Shop</p>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#/home" data-route="home">Home</a></li>
+          <li><a href="#/products" data-route="products">Products</a></li>
+          <li><a href="#/signup" data-route="signup">Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <!-- View 1: Home -->
+      <section id="view-home" class="view" data-view="home" aria-labelledby="home-title">
+        <h1 id="home-title" tabindex="-1">Welcome to Harbour Lane Shop</h1>
+        <div class="intro">
+          <div class="intro-text">
+            <p>We are a small online shop. We sell simple things for your kitchen, your desk and your daily trips.</p>
+            <p>Look at our products, or sign up to get news about new items.</p>
+            <p><a class="button-link" href="#/products">See all products</a></p>
+          </div>
+          <img class="intro-image" src="img/shop-front.svg" width="480" height="300"
+               alt="Front of a small shop with a blue awning, a door and two windows.">
+        </div>
+
+        <h2>Why people shop with us</h2>
+        <ul>
+          <li>Free shipping in Canada for orders over $50.</li>
+          <li>Returns within 30 days.</li>
+          <li>Every product is tested by our team before we sell it.</li>
+        </ul>
+
+        <h2>Shipping and returns questions</h2>
+        <div class="faq">
+          <h3>
+            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-1">
+              <span class="faq-icon" aria-hidden="true"></span>How long does shipping take?
+            </button>
+          </h3>
+          <div id="faq-1" class="faq-panel" hidden>
+            <p>Most orders arrive in 3 to 5 business days. Orders to remote areas can take up to 10 business days.</p>
+          </div>
+
+          <h3>
+            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-2">
+              <span class="faq-icon" aria-hidden="true"></span>How do I return a product?
+            </button>
+          </h3>
+          <div id="faq-2" class="faq-panel" hidden>
+            <p>Send the product back within 30 days in its original box. We refund the full price after we receive it.</p>
+          </div>
+
+          <h3>
+            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-3">
+              <span class="faq-icon" aria-hidden="true"></span>Do you ship outside Canada?
+            </button>
+          </h3>
+          <div id="faq-3" class="faq-panel" hidden>
+            <p>Not yet. At this time we ship to Canadian addresses only.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Products -->
+      <section id="view-products" class="view" data-view="products" aria-labelledby="products-title" hidden>
+        <h1 id="products-title" tabindex="-1">Products</h1>
+        <p>Choose a category or show only sale items. The list below changes right away.</p>
+
+        <h2 id="filter-title">Filter products</h2>
+        <div class="filters">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="all">All categories</option>
+              <option value="kitchen">Kitchen</option>
+              <option value="stationery">Stationery</option>
+              <option value="bags">Bags</option>
+            </select>
+          </div>
+          <div class="field switch-field">
+            <input type="checkbox" role="switch" id="sale-only">
+            <label for="sale-only">Show sale items only</label>
+          </div>
+        </div>
+        <p id="result-count" class="result-count" role="status">6 products shown.</p>
+
+        <h2 id="list-title">Product list</h2>
+        <ul class="product-list" aria-labelledby="list-title">
+          <li class="product" data-category="kitchen" data-sale="false">
+            <img src="img/mug.svg" width="240" height="180" alt="White ceramic mug with a blue stripe.">
+            <h3>Ceramic mug</h3>
+            <p class="price">$14.00</p>
+            <button type="button" class="details-button" data-product="mug">View details<span class="visually-hidden"> for Ceramic mug</span></button>
+          </li>
+          <li class="product" data-category="kitchen" data-sale="true">
+            <img src="img/bottle.svg" width="240" height="180" alt="Green steel water bottle with a grey cap.">
+            <h3>Steel water bottle</h3>
+            <p class="price">$22.00 <span class="sale">On sale</span></p>
+            <button type="button" class="details-button" data-product="bottle">View details<span class="visually-hidden"> for Steel water bottle</span></button>
+          </li>
+          <li class="product" data-category="stationery" data-sale="false">
+            <img src="img/notebook.svg" width="240" height="180" alt="Red notebook with a black elastic band.">
+            <h3>Lined notebook</h3>
+            <p class="price">$9.00</p>
+            <button type="button" class="details-button" data-product="notebook">View details<span class="visually-hidden"> for Lined notebook</span></button>
+          </li>
+          <li class="product" data-category="stationery" data-sale="true">
+            <img src="img/pens.svg" width="240" height="180" alt="Three pens in blue, black and red.">
+            <h3>Pen set</h3>
+            <p class="price">$6.00 <span class="sale">On sale</span></p>
+            <button type="button" class="details-button" data-product="pens">View details<span class="visually-hidden"> for Pen set</span></button>
+          </li>
+          <li class="product" data-category="bags" data-sale="false">
+            <img src="img/tote.svg" width="240" height="180" alt="Beige canvas tote bag with two long handles.">
+            <h3>Canvas tote bag</h3>
+            <p class="price">$18.00</p>
+            <button type="button" class="details-button" data-product="tote">View details<span class="visually-hidden"> for Canvas tote bag</span></button>
+          </li>
+          <li class="product" data-category="bags" data-sale="true">
+            <img src="img/backpack.svg" width="240" height="180" alt="Dark blue backpack with a front pocket.">
+            <h3>Day backpack</h3>
+            <p class="price">$45.00 <span class="sale">On sale</span></p>
+            <button type="button" class="details-button" data-product="backpack">View details<span class="visually-hidden"> for Day backpack</span></button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- View 3: Sign up -->
+      <section id="view-signup" class="view" data-view="signup" aria-labelledby="signup-title" hidden>
+        <h1 id="signup-title" tabindex="-1">Sign up</h1>
+        <p>Create an account to get news about new products. This is a student project, so no real account is created.</p>
+
+        <div id="form-success" class="success" role="group" aria-labelledby="success-title" aria-describedby="success-text" tabindex="-1" hidden>
+          <h2 id="success-title">Thank you</h2>
+          <p id="success-text">Your account was created.</p>
+        </div>
+
+        <div id="error-summary" class="error-summary" role="group" aria-labelledby="error-summary-title" tabindex="-1" hidden>
+          <h2 id="error-summary-title">There is a problem</h2>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <p class="form-note">Fields marked "required" must be filled in.</p>
+
+          <div class="field">
+            <label for="full-name">Full name <span class="required">(required)</span></label>
+            <input type="text" id="full-name" name="fullName" autocomplete="name" required aria-describedby="full-name-error">
+            <p class="field-error" id="full-name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span class="required">(required)</span></label>
+            <p class="hint" id="email-hint">Example: name@example.com</p>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="province">Province or territory <span class="required">(required)</span></label>
+            <select id="province" name="province" autocomplete="address-level1" required aria-describedby="province-error">
+              <option value="">Choose one</option>
+              <option>Alberta</option>
+              <option>British Columbia</option>
+              <option>Manitoba</option>
+              <option>New Brunswick</option>
+              <option>Newfoundland and Labrador</option>
+              <option>Northwest Territories</option>
+              <option>Nova Scotia</option>
+              <option>Nunavut</option>
+              <option>Ontario</option>
+              <option>Prince Edward Island</option>
+              <option>Quebec</option>
+              <option>Saskatchewan</option>
+              <option>Yukon</option>
+            </select>
+            <p class="field-error" id="province-error" hidden></p>
+          </div>
+
+          <div class="field check-field">
+            <input type="checkbox" id="newsletter" name="newsletter">
+            <label for="newsletter">Send me the monthly newsletter</label>
+          </div>
+
+          <button type="submit" class="button">Create account</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Harbour Lane Shop is a student project for CST8914. It does not take real orders.</p>
+    </div>
+  </footer>
+
+  <!-- Component: modal dialog for product details -->
+  <dialog id="product-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title" tabindex="-1">Product details</h2>
+    <p id="dialog-text"></p>
+    <p id="dialog-price" class="price"></p>
+    <button type="button" class="button" id="dialog-close">Close</button>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
