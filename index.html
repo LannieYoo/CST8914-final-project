@@ -16,6 +16,7 @@
         <ul class="nav-list">
           <li><a href="#/home" data-route="home">Home</a></li>
           <li><a href="#/products" data-route="products">Products</a></li>
+          <li><a href="#/help" data-route="help">Help</a></li>
           <li><a href="#/signup" data-route="signup">Sign up</a></li>
         </ul>
       </nav>
@@ -45,35 +46,8 @@
           <li>Every product is tested by our team before we sell it.</li>
         </ul>
 
-        <h2>Shipping and returns questions</h2>
-        <div class="faq">
-          <h3>
-            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-1">
-              <span class="faq-icon" aria-hidden="true"></span>How long does shipping take?
-            </button>
-          </h3>
-          <div id="faq-1" class="faq-panel" hidden>
-            <p>Most orders arrive in 3 to 5 business days. Orders to remote areas can take up to 10 business days.</p>
-          </div>
-
-          <h3>
-            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-2">
-              <span class="faq-icon" aria-hidden="true"></span>How do I return a product?
-            </button>
-          </h3>
-          <div id="faq-2" class="faq-panel" hidden>
-            <p>Send the product back within 30 days in its original box. We refund the full price after we receive it.</p>
-          </div>
-
-          <h3>
-            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-3">
-              <span class="faq-icon" aria-hidden="true"></span>Do you ship outside Canada?
-            </button>
-          </h3>
-          <div id="faq-3" class="faq-panel" hidden>
-            <p>Not yet. At this time we ship to Canadian addresses only.</p>
-          </div>
-        </div>
+        <h2>Need help?</h2>
+        <p>Read our <a href="#/help">shipping and returns questions</a>.</p>
       </section>
 
       <!-- View 2: Products -->
@@ -140,7 +114,43 @@
         </ul>
       </section>
 
-      <!-- View 3: Sign up -->
+      <!-- View 3: Help -->
+      <section id="view-help" class="view" data-view="help" aria-labelledby="help-title" hidden>
+        <h1 id="help-title" tabindex="-1">Help</h1>
+        <p>Choose a question to show or hide the answer.</p>
+
+        <h2>Shipping and returns questions</h2>
+        <div class="faq">
+          <h3>
+            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-1">
+              <span class="faq-icon" aria-hidden="true"></span>How long does shipping take?
+            </button>
+          </h3>
+          <div id="faq-1" class="faq-panel" hidden>
+            <p>Most orders arrive in 3 to 5 business days. Orders to remote areas can take up to 10 business days.</p>
+          </div>
+
+          <h3>
+            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-2">
+              <span class="faq-icon" aria-hidden="true"></span>How do I return a product?
+            </button>
+          </h3>
+          <div id="faq-2" class="faq-panel" hidden>
+            <p>Send the product back within 30 days in its original box. We refund the full price after we receive it.</p>
+          </div>
+
+          <h3>
+            <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-3">
+              <span class="faq-icon" aria-hidden="true"></span>Do you ship outside Canada?
+            </button>
+          </h3>
+          <div id="faq-3" class="faq-panel" hidden>
+            <p>Not yet. At this time we ship to Canadian addresses only.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Sign up -->
       <section id="view-signup" class="view" data-view="signup" aria-labelledby="signup-title" hidden>
         <h1 id="signup-title" tabindex="-1">Sign up</h1>
         <p>Create an account to get news about new products. This is a student project, so no real account is created.</p>

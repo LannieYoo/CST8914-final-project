@@ -13,15 +13,16 @@ Harbour Lane Shop is a small single page application (SPA) for a made-up online 
 
 | View | Address | What it has |
 |---|---|---|
-| Home | `#/home` | Short introduction, shop picture, show/hide questions |
+| Home | `#/home` | Short introduction, shop picture, links to the other views |
 | Products | `#/products` | Product list, category filter, sale switch, product details dialog |
+| Help | `#/help` | Shipping and returns questions that show and hide their answers |
 | Sign up | `#/signup` | Sign-up form with error messages and a success message |
 
 ## Required features
 
-- **Three views**: Home, Products and Sign up. Only the main content changes. The page does not reload.
+- **Four views**: Home, Products, Help and Sign up. Only the main content changes. The page does not reload.
 - **SPA navigation**: the current view has `aria-current="page"` in the menu. When the view changes, the page title changes and focus moves to the heading of the new view. Browser Back and Forward work.
-- **Component 1, show/hide**: the questions on the Home view, and "Ask for a product (optional)" in the Sign up form. Each one is a button with `aria-expanded` and `aria-controls`.
+- **Component 1, show/hide**: the questions on the Help view, and "Ask for a product (optional)" in the Sign up form. Each one is a button with `aria-expanded` and `aria-controls`.
 - **Component 2, modal dialog**: "View details" on the Products view opens a native `<dialog>`. Focus goes to the Close button and stays inside the dialog. Esc or the Close button closes it, and focus goes back to the button that opened it.
 - **Switch**: "Show sale items only" on the Products view is a checkbox with `role="switch"`.
 - **Form**: the Sign up view has a text field, an email field, a select, a checkbox and an optional text area. It has visible labels, required fields, a hint, an error message under each field, an error summary with links, and a success message. A field is checked when the user changes it and leaves it. All fields are checked when the user presses Enter or the Create account button. If there are errors, focus moves to the error summary, and each link in it goes to the field. The summary has `role="alert"`, so a screen reader reads it. After a successful submit, the message "Thank you ..." appears in a `role="status"` region and focus stays on the button.
@@ -42,7 +43,7 @@ Harbour Lane Shop is a small single page application (SPA) for a made-up online 
 ## Files
 
 ```
-index.html      all three views and the dialog
+index.html      all four views and the dialog
 css/styles.css  styles
 js/app.js       navigation, show/hide, filter, dialog, form
 img/            pictures (SVG)

@@ -12,6 +12,7 @@
   var VIEWS = {
     home: 'Home',
     products: 'Products',
+    help: 'Help',
     signup: 'Sign up'
   };
 
@@ -64,7 +65,7 @@
     document.querySelector('.view:not([hidden]) h1').focus();
   });
 
-  /* ---------- 2) Show/hide (questions on Home, optional field in the form) ---------- */
+  /* ---------- 2) Show/hide (questions on Help, optional field in the form) ---------- */
 
   var faqButtons = document.querySelectorAll('.faq-button');
   Array.prototype.forEach.call(faqButtons, function (button) {
