@@ -124,11 +124,12 @@ select:focus-visible,
 .intro {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: center;
+  gap: 1.5rem 2.5rem;
+  align-items: flex-start; /* text starts at the top of the picture */
 }
-.intro-text { flex: 1 1 18rem; }
-.intro-image { flex: 1 1 16rem; min-width: 0; border: 1px solid var(--line); }
+.intro-text { flex: 1 1 20rem; }
+.intro-text p:first-child { margin-top: 0; }
+.intro-image { flex: 0 1 22rem; min-width: 0; border: 1px solid var(--line); }
 
 .button,
 .button-link,
