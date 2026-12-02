@@ -64,7 +64,7 @@
     document.querySelector('.view:not([hidden]) h1').focus();
   });
 
-  /* ---------- 2) Show/hide (FAQ) ---------- */
+  /* ---------- 2) Show/hide (questions on Home, optional field in the form) ---------- */
 
   var faqButtons = document.querySelectorAll('.faq-button');
   Array.prototype.forEach.call(faqButtons, function (button) {
@@ -311,7 +311,11 @@
 
     // Success: update the status region. Focus stays on the Create account button.
     var name = document.getElementById('full-name').value.trim();
+    var toggle = form.querySelector('.form-toggle');
     form.reset();
+    // Close the optional field again, so the form is back to its first state.
+    toggle.setAttribute('aria-expanded', 'false');
+    document.getElementById(toggle.getAttribute('aria-controls')).hidden = true;
     formStatus.textContent = 'Thank you, ' + name +
       '. Your account was created. This is a demo, so no data was saved.';
   });

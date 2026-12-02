@@ -193,6 +193,18 @@
             <label for="newsletter">Send me the monthly newsletter</label>
           </div>
 
+          <!-- Show/hide inside the form: the button opens an optional field. -->
+          <div class="field">
+            <button type="button" class="faq-button form-toggle" aria-expanded="false" aria-controls="request-panel">
+              <span class="faq-icon" aria-hidden="true"></span>Ask for a product (optional)
+            </button>
+            <div id="request-panel" class="faq-panel form-toggle-panel" hidden>
+              <label for="request">Which product should we add?</label>
+              <p class="hint" id="request-hint">Write one or two sentences. You can leave this empty.</p>
+              <textarea id="request" name="request" rows="4" aria-describedby="request-hint"></textarea>
+            </div>
+          </div>
+
           <button type="submit" class="button">Create account</button>
           <!-- This status region is always on the page. The script fills it after a successful submit. -->
           <p id="form-status" class="form-status" role="status"></p>
