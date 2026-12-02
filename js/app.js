@@ -154,9 +154,9 @@
       dialogTitle.textContent = item.name;
       document.getElementById('dialog-text').textContent = item.text;
       document.getElementById('dialog-price').textContent = item.price;
-      // showModal() keeps focus inside the dialog and lets Esc close it.
+      // showModal() makes the page behind inert, puts focus on the Close button
+      // and lets Esc close the dialog.
       dialog.showModal();
-      dialogTitle.focus();
     });
   });
 
@@ -184,18 +184,22 @@
 
   var form = document.getElementById('signup-form');
   var summary = document.getElementById('error-summary');
-  var errorList = document.getElementById('error-list');
-  var success = document.getElementById('form-success');
+  var errorAlert = document.getElementById('error-alert');
+  var fieldStatus = document.getElementById('field-status');
+  var formStatus = document.getElementById('form-status');
+  var statusTimer = null;
 
   var FIELDS = [
     {
       id: 'full-name',
+      label: 'Full name',
       check: function (value) {
         return value.trim() === '' ? 'Enter your full name.' : '';
       }
     },
     {
       id: 'email',
+      label: 'Email address',
       check: function (value) {
         if (value.trim() === '') {
           return 'Enter your email address.';
@@ -208,6 +212,7 @@
     },
     {
       id: 'province',
+      label: 'Province or territory',
       check: function (value) {
         return value === '' ? 'Choose a province or territory.' : '';
       }
@@ -217,21 +222,57 @@
   function setFieldError(id, message) {
     var input = document.getElementById(id);
     var error = document.getElementById(id + '-error');
+    // aria-invalid always has a value, so an untouched field is never reported as invalid.
     if (message) {
       input.setAttribute('aria-invalid', 'true');
       error.textContent = 'Error: ' + message;
       error.hidden = false;
     } else {
-      input.removeAttribute('aria-invalid');
+      input.setAttribute('aria-invalid', 'false');
       error.textContent = '';
       error.hidden = true;
     }
   }
 
+  function clearSummary() {
+    errorAlert.textContent = '';
+    summary.classList.remove('has-errors');
+  }
+
+  // Check one field when the user changes it and leaves it.
+  // The message shows under the field, and role="status" announces it.
+  FIELDS.forEach(function (field) {
+    document.getElementById(field.id).addEventListener('change', function () {
+      var message = field.check(document.getElementById(field.id).value);
+      setFieldError(field.id, message);
+
+      // If this problem is fixed, take it out of the error summary.
+      if (!message) {
+        var oldItem = errorAlert.querySelector('li[data-for="' + field.id + '"]');
+        if (oldItem) {
+          oldItem.parentNode.removeChild(oldItem);
+          if (!errorAlert.querySelector('li')) {
+            clearSummary();
+          }
+        }
+      }
+
+      // Short wait: if the change came from pressing Enter, the form is submitted
+      // and the error summary speaks instead.
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(function () {
+        fieldStatus.textContent = message ? field.label + ': ' + message : '';
+      }, 200);
+    });
+  });
+
+  // Runs for the Create account button and for Enter inside a field.
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    success.hidden = true;
-    errorList.textContent = '';
+    window.clearTimeout(statusTimer);
+    fieldStatus.textContent = '';
+    formStatus.textContent = '';
+    clearSummary();
 
     var problems = [];
     FIELDS.forEach(function (field) {
@@ -244,9 +285,14 @@
 
     if (problems.length > 0) {
       // Error summary: one link per problem. The link moves focus to the field.
+      // The summary is inside role="alert", so a screen reader reads all of it.
+      var title = document.createElement('h2');
+      var errorList = document.createElement('ul');
+      title.textContent = 'There is a problem';
       problems.forEach(function (problem) {
         var item = document.createElement('li');
         var link = document.createElement('a');
+        item.setAttribute('data-for', problem.id);
         link.href = '#' + problem.id;
         link.textContent = problem.message;
         link.addEventListener('click', function (clickEvent) {
@@ -256,21 +302,18 @@
         item.appendChild(link);
         errorList.appendChild(item);
       });
-      document.getElementById('error-summary-title').textContent =
-        problems.length === 1 ? 'There is 1 problem' : 'There are ' + problems.length + ' problems';
-      summary.hidden = false;
+      summary.classList.add('has-errors');
+      errorAlert.appendChild(title);
+      errorAlert.appendChild(errorList);
       summary.focus();
       return;
     }
 
-    // Success: show the message and move focus to it.
+    // Success: update the status region. Focus stays on the Create account button.
     var name = document.getElementById('full-name').value.trim();
-    summary.hidden = true;
-    document.getElementById('success-text').textContent =
-      'Your account was created, ' + name + '. This is a demo, so no data was saved.';
     form.reset();
-    success.hidden = false;
-    success.focus();
+    formStatus.textContent = 'Thank you, ' + name +
+      '. Your account was created. This is a demo, so no data was saved.';
   });
 
   /* ---------- Start ---------- */
