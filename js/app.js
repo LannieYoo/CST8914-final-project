@@ -16,9 +16,11 @@
     signup: 'Sign up'
   };
 
-  function routeFromHash() {
-    var match = /^#\/([a-z]+)$/.exec(window.location.hash);
-    return match && VIEWS[match[1]] ? match[1] : null;
+  // Addresses are ?view=home, ?view=products, ?view=help and ?view=signup.
+  // No address (or an unknown one) means Home.
+  function routeFromUrl() {
+    var view = new URLSearchParams(window.location.search).get('view');
+    return Object.prototype.hasOwnProperty.call(VIEWS, view) ? view : 'home';
   }
 
   function showView(route, moveFocus) {
@@ -49,17 +51,38 @@
     }
   }
 
-  // Back and Forward change the hash, so this also handles browser history.
-  window.addEventListener('hashchange', function () {
-    var route = routeFromHash();
-    if (route) {
-      showView(route, true);
-    } else if (window.location.hash === '') {
-      showView('home', true);
+  // A link with data-route changes the view without loading a new page.
+  // pushState adds the view to the browser history.
+  function goTo(route) {
+    if (dialog.open) {
+      dialog.close();
     }
+    if (route !== routeFromUrl()) {
+      window.history.pushState({ view: route }, '', '?view=' + route);
+    }
+    showView(route, true);
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-route]');
+    // Ctrl+click, Shift+click and middle click still open the view in a new tab or window.
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    goTo(link.getAttribute('data-route'));
   });
 
-  // Skip link: move focus to the heading of the view on screen, without changing the hash.
+  // Browser Back and Forward.
+  window.addEventListener('popstate', function () {
+    // If Back or Forward is used while the dialog is open, close the dialog first.
+    if (dialog.open) {
+      dialog.close();
+    }
+    showView(routeFromUrl(), true);
+  });
+
+  // Skip link: move focus to the heading of the view on screen.
   document.getElementById('skip-link').addEventListener('click', function (event) {
     event.preventDefault();
     document.querySelector('.view:not([hidden]) h1').focus();
@@ -146,13 +169,18 @@
 
   var dialog = document.getElementById('product-dialog');
   var dialogTitle = document.getElementById('dialog-title');
+  var dialogImage = document.getElementById('dialog-image');
   var opener = null;
 
   Array.prototype.forEach.call(document.querySelectorAll('.details-button'), function (button) {
     button.addEventListener('click', function () {
       var item = DETAILS[button.getAttribute('data-product')];
+      var cardImage = button.closest('.product').querySelector('img');
       opener = button;
       dialogTitle.textContent = item.name;
+      // Lightbox: the same picture, larger, with the same alternative text.
+      dialogImage.src = cardImage.getAttribute('src');
+      dialogImage.alt = cardImage.alt;
       document.getElementById('dialog-text').textContent = item.text;
       document.getElementById('dialog-price').textContent = item.price;
       // showModal() makes the page behind inert, puts focus on the Close button
@@ -323,9 +351,6 @@
 
   /* ---------- Start ---------- */
 
-  // The first address always has a view name, so Back returns to a real view.
-  if (!routeFromHash()) {
-    window.history.replaceState(null, '', '#/home');
-  }
-  showView(routeFromHash(), false);
+  // On page load focus is not moved, so the first Tab goes to the skip link.
+  showView(routeFromUrl(), false);
 }());

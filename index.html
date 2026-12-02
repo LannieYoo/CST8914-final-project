@@ -14,10 +14,10 @@
       <p class="site-name">Harbour Lane Shop</p>
       <nav aria-label="Main">
         <ul class="nav-list">
-          <li><a href="#/home" data-route="home">Home</a></li>
-          <li><a href="#/products" data-route="products">Products</a></li>
-          <li><a href="#/help" data-route="help">Help</a></li>
-          <li><a href="#/signup" data-route="signup">Sign up</a></li>
+          <li><a href="?view=home" data-route="home">Home</a></li>
+          <li><a href="?view=products" data-route="products">Products</a></li>
+          <li><a href="?view=help" data-route="help">Help</a></li>
+          <li><a href="?view=signup" data-route="signup">Sign up</a></li>
         </ul>
       </nav>
     </div>
@@ -33,7 +33,7 @@
           <div class="intro-text">
             <p>We are a small online shop. We sell simple things for your kitchen, your desk and your daily trips.</p>
             <p>Look at our products, or sign up to get news about new items.</p>
-            <p><a class="button-link" href="#/products">See all products</a></p>
+            <p><a class="button-link" href="?view=products" data-route="products">See all products</a></p>
           </div>
           <img class="intro-image" src="img/shop-front.svg" width="480" height="300"
                alt="Front of a small shop with a blue awning, a door and two windows.">
@@ -47,7 +47,7 @@
         </ul>
 
         <h2>Need help?</h2>
-        <p>Read our <a href="#/help">shipping and returns questions</a>.</p>
+        <p>Read our <a href="?view=help" data-route="help">shipping and returns questions</a>.</p>
       </section>
 
       <!-- View 2: Products -->
@@ -233,6 +233,7 @@
   <!-- Component: modal dialog for product details -->
   <dialog id="product-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text dialog-price">
     <h2 id="dialog-title">Product details</h2>
+    <img id="dialog-image" class="dialog-image" src="img/mug.svg" width="240" height="180" alt="">
     <p id="dialog-text"></p>
     <p id="dialog-price" class="price"></p>
     <button type="button" class="button" id="dialog-close">Close</button>

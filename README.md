@@ -13,17 +13,17 @@ Harbour Lane Shop is a small single page application (SPA) for a made-up online 
 
 | View | Address | What it has |
 |---|---|---|
-| Home | `#/home` | Short introduction, shop picture, links to the other views |
-| Products | `#/products` | Product list, category filter, sale switch, product details dialog |
-| Help | `#/help` | Shipping and returns questions that show and hide their answers |
-| Sign up | `#/signup` | Sign-up form with error messages and a success message |
+| Home | `?view=home` | Short introduction, shop picture, links to the other views |
+| Products | `?view=products` | Product list, category filter, sale switch, product details dialog |
+| Help | `?view=help` | Shipping and returns questions that show and hide their answers |
+| Sign up | `?view=signup` | Sign-up form with error messages and a success message |
 
 ## Required features
 
 - **Four views**: Home, Products, Help and Sign up. Only the main content changes. The page does not reload.
-- **SPA navigation**: the current view has `aria-current="page"` in the menu. When the view changes, the page title changes and focus moves to the heading of the new view. Browser Back and Forward work.
+- **SPA navigation**: the current view has `aria-current="page"` in the menu. When the view changes, the page title changes and focus moves to the heading of the new view. Each view change is added to the browser history (`history.pushState`), so browser Back and Forward work. On page load focus is not moved, so the first Tab goes to the skip link.
 - **Component 1, show/hide**: the questions on the Help view, and "Ask for a product (optional)" in the Sign up form. Each one is a button with `aria-expanded` and `aria-controls`.
-- **Component 2, modal dialog**: "View details" on the Products view opens a native `<dialog>`. Focus goes to the Close button and stays inside the dialog. Esc or the Close button closes it, and focus goes back to the button that opened it.
+- **Component 2, modal dialog (lightbox)**: "View details" on the Products view opens a native `<dialog>` with a larger picture, the details and the price. Focus goes to the Close button and stays inside the dialog. Esc or the Close button closes it, and focus goes back to the button that opened it.
 - **Switch**: "Show sale items only" on the Products view is a checkbox with `role="switch"`.
 - **Form**: the Sign up view has a text field, an email field, a select, a checkbox and an optional text area. It has visible labels, required fields, a hint, an error message under each field, an error summary with links, and a success message. A field is checked when the user changes it and leaves it. All fields are checked when the user presses Enter or the Create account button. If there are errors, focus moves to the error summary, and each link in it goes to the field. The summary has `role="alert"`, so a screen reader reads it. After a successful submit, the message "Thank you ..." appears in a `role="status"` region and focus stays on the button.
 - **Dynamic update**: when the filter changes, the text "6 products shown." changes. It has `role="status"`, so a screen reader announces it and focus does not move.

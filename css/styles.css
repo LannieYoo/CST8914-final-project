@@ -346,6 +346,14 @@ dialog {
 }
 dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 dialog h2 { margin-top: 0; }
+.dialog-image {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 0 0.75rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
 
 /* Footer */
 .site-footer {
@@ -355,3 +363,12 @@ dialog h2 { margin-top: 0; }
   border-top: 2px solid var(--line);
 }
 .site-footer p { margin: 0; }
+
+/* Windows high contrast (forced colours): keep the switch knob, the switch state
+   and the "On sale" badge visible with system colours. */
+@media (forced-colors: active) {
+  input.switch { border-color: CanvasText; }
+  input.switch::before { forced-color-adjust: none; background: CanvasText; }
+  input.switch:checked { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  input.switch:checked::before { background: HighlightText; }
+}
