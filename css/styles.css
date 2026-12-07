@@ -99,6 +99,7 @@ select:focus-visible,
   margin: 0;
   font-size: 1.25rem;
   font-weight: bold;
+  color: #ffffff;
 }
 .nav-list {
   display: flex;
